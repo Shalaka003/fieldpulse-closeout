@@ -4,12 +4,12 @@
 @media(max-width:680px){main{padding:16px}.grid{grid-template-columns:1fr}article{padding:16px}button{padding:11px}header{align-items:flex-start}h1{margin-top:22px}.lead{font-size:16px}}
 @page{size:letter;margin:.58in}
 @media print{details{display:none}body{background:white;font-size:11.5pt;line-height:1.42}main{padding:0}nav,#lab{display:none}#memo[hidden],#memo{display:block!important}h1{font-size:32pt;margin-top:26px}.lead{font-size:13pt}#memo h2{font-size:14pt;margin:18px 0 5px}#memo p{margin:4px 0 15px}header,footer{font-size:10pt}footer{margin-top:25px}small{font-size:9pt}}
-@media screen{body{--a:#072a48;background:#f6f8fb}h1{font:650 clamp(30px,4vw,44px)/1.1 system-ui}article{box-shadow:0 6px 24px #1020430a}button{border-radius:8px}}</style>
+@media screen{body{--a:#072a48;background:#f6f8fb}h1{font:650 clamp(30px,4vw,44px)/1.1 system-ui}article{box-shadow:0 6px 24px #1020430a}button{border-radius:8px}}@media screen{body{--a:#005d80}small{text-transform:none;letter-spacing:.02em}button,input,select{accent-color:var(--a)}:focus-visible{outline:3px solid #347dc7;outline-offset:3px}}</style>
 <main><header><div><a href="index.html">← Closeout recovery</a></div><nav><a href="#demo">Try it</a><a href="#brief">Pilot brief</a></nav></header>
 <h1>Did the job close before the signal dropped?</h1><p class=lead>A technician has packed up. The office still sees an open job. Give both people a safe next step without repeating the closeout.</p>
 <div id=lab></div>
 <section id=memo hidden><small>Independent proposal &nbsp; / &nbsp; simulated case</small>
-<h2>Where I’d start</h2><p>ClearPath already guides technicians through status actions. I’d shadow five crews and compare device logs with office records to separate unclear instructions from missing confirmation. If guidance is the issue, change the action label first.</p>
+<h2>Where I’d start</h2><p>ClearPath already guides technicians through status actions. I’d shadow two crews and compare device logs with office records to separate unclear instructions from missing confirmation. If guidance is the issue, change the action label first.</p>
 <h2>The decision</h2><p>On job 4821, keep the original checklist and completion ID. Look up that ID on reconnect. A matching receipt updates the office view. An unknown result stays pending. A newer job version goes to dispatch with the saved work intact.</p>
 <h2>How I’d test it</h2><p>Pilot with two crews for 14 days after proving receipt lookup and duplicate protection. Compare repeat contacts within 24 hours per interrupted closeout against similar crews by connectivity. Watch unresolved jobs at shift end. Stop on one duplicate downstream action and revert to dispatcher reconciliation.</p>
 
@@ -30,10 +30,10 @@ let a=state.lookup, b=state.resolve, good=a&&(!choice||b);
 panel('Job 4821 · Pump service',tabs(['Receipt found','No receipt yet','Job edited'])+
 '<div class="ticket"><small>FIELD VIEW &nbsp; / &nbsp; 16:42</small><h3>'+(good?'Completion confirmed':a&&choice===2?'Office review needed':'Saved on device')+'</h3>✓ Checklist &nbsp; ✓ Photos<br>Completion ID · C82</div>'+
 '<p>One saved attempt · '+(a?'Reconnected':'Signal lost')+'</p>',
-'Dispatch view',good?'Closed · C82 matched.':a&&choice===2?'Revision 9 differs from saved revision 8.':'Awaiting confirmation. Keep invoice on hold.',
+'Dispatch view',good&&choice===2?'Revision 8 closed once. Filter change assigned separately.':good?'Closed · C82 matched.':a&&choice===2?'Revision 9 differs from saved revision 8.':'Awaiting confirmation. Keep invoice on hold.',
 good?'No repeat action':!a?'Check before leaving':choice===1?'Still pending':'Compare revisions',
-good?'Both views agree. Preserve one completion record.':!a?'Keep the saved copy. Reconnect and check C82.':choice===1?'Dispatch owns the lookup. A missing receipt is inconclusive.':'Dispatch checks the new notes and confirms the original completion still applies.',
-good?'View audit trail':!a?'Reconnect & check':choice===1?'Simulate late receipt':'Simulate office verification',
+good&&choice===2?'Only the signed pump repair can be billed.':good?'Both views agree. Preserve one completion record.':!a?'Keep the saved copy. Reconnect and check C82.':choice===1?'Dispatch owns the lookup. A missing receipt is inconclusive.':'Preserve the revision 8 signature. Dispatch must split the new filter change into its own job.',
+good?'View audit trail':!a?'Reconnect & check':choice===1?'Simulate late receipt':'Split the filter change',
 good?'Audit · C82 matched once. No second closeout requested.':'',!a?'lookup':!good?'resolve':'done');
 
 }
@@ -44,5 +44,10 @@ if(t.dataset.i!=null){choice=+t.dataset.i;state.done=state.lookup=state.resolve=
 state[t.dataset.key]=true;draw();lab.querySelector('aside,#next').focus()}
 lab.onchange=e=>{let t=e.target;state[t.id]=t.type==='checkbox'?t.checked:t.value;state.done=false;draw();document.getElementById(t.id).focus()}
 function page(){let brief=location.hash==='#brief';lab.hidden=brief;memo.hidden=!brief;document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('on',!!i===brief))}
-onhashchange=page;reset();page()
+onhashchange=page;reset();page();
+const from=Number(new URLSearchParams(location.search).get('case')??-1);
+if(Number.isInteger(from)&&from>=0){
+ choice=[2,0,1][from]??0;
+ draw();
+}
 </script></html>
