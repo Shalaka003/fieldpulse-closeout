@@ -1,31 +1,19 @@
-# FieldPulse · Dispatch added work after sign-off.
+# FieldPulse — What did the customer actually sign off on?
 
-**Associate Product Manager**
+Work sample for **Associate Product Manager** by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/)
 
-A technician closed a pump repair offline. Dispatch added a filter change. Can the office invoice both under one signature?
+A technician closes a pump repair offline. Dispatch adds a filter change before the phone reconnects. Billing both jobs would stretch the original signature beyond its scope.
 
-[Open the demo](https://shalaka003.github.io/fieldpulse-closeout/) · [One-page brief](brief.pdf) · [Product context](https://help.fieldpulse.com/troubleshooting/offline-mode/offline-mode)
+[Open the demo](https://shalaka003.github.io/fieldpulse-closeout/)  •  [Read the brief](brief.pdf)  •  [Try the sandbox](https://shalaka003.github.io/fieldpulse-closeout/sandbox.html)  •  [Product context](https://help.fieldpulse.com/troubleshooting/offline-mode/offline-mode)
 
-![Job 4821](preview.png)
+## Try it
 
-## Try each scenario
+Replay the reconnect, compare revisions 8 and 9, then split the filter change into a separate job. Try **No reply** to see why invoicing waits.
 
-- **Scope changed** • Send to dispatch. Keep the original signature with revision 8. Hold the invoice while dispatch assigns the extra work.
-- **Receipt found** • Close once. The office confirmed the same completion. Keep its original time and signature.
-- **No reply** • Keep the saved copy. Dispatch checks C82. Leave invoicing on hold until the original attempt is reconciled.
+## Decision rule
 
-## The Ask
+Test with two crews for 14 days. Require fewer repeat completions per reconnected job, zero duplicate invoices and no increase in unresolved jobs at shift end.
 
-Approve a 14-day shadow test with two crews and a dispatcher. Field Operations would lead validation. Build approval stays separate.
+---
 
-FieldPulse already syncs offline edits. The proposed check protects the scope of a signature when dispatch changes a job.
-
-Match saved closeout IDs and signed revisions to office receipts. Compare interrupted jobs with crews on similar routes and signal coverage.
-
-**Go / no-go** Require fewer repeat completions within 24 hours, zero duplicate invoices and no increase in unresolved jobs at shift end. On failure, return to dispatcher review.
-
-**Outcome** Repeated completions per reconnected job
-
-At ISE, I piloted an assistant with 20 technicians across 150 cases. Median resolution time fell from two hours to 35 minutes.
-
-Independent proposal by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/). All examples and thresholds are illustrative. Open index.html locally. The [sandbox](sandbox.html) uses simulated inputs only.
+Independent proposal with simulated examples. To run locally, open `index.html` in a browser.
